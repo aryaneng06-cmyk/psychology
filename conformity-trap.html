@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Conformity Trap | Group 5</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: #faf7f2;
+            color: #1a1024
+        }
+
+        ::selection {
+            background: rgba(224, 80, 106, .2)
+        }
+
+        /* ---- Gradient blob background ---- */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 550px;
+            height: 480px;
+            background: radial-gradient(ellipse, rgba(240, 96, 122, .35) 0%, rgba(242, 139, 109, .25) 35%, rgba(245, 160, 76, .12) 60%, transparent 80%);
+            top: 5%;
+            left: 30%;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 480px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(196, 160, 212, .3) 0%, rgba(168, 196, 224, .22) 45%, transparent 75%);
+            top: 15%;
+            right: 5%;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        /* ---- Container ---- */
+        .trap-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem
+        }
+
+        /* ---- Header ---- */
+        .trap-header {
+            text-align: center;
+            margin-bottom: 1.5rem
+        }
+
+        .trap-header .tag {
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #7a6e8a;
+            margin-bottom: .4rem
+        }
+
+        .trap-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a1024
+        }
+
+        .trap-header h1 span {
+            background: linear-gradient(135deg, #e0506a, #e87b5d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .trap-header p {
+            font-size: .8rem;
+            color: #7a6e8a;
+            margin-top: .3rem
+        }
+
+        /* ---- Product Card ---- */
+        .product-card {
+            background: rgba(255, 255, 255, .65);
+            border: 1px solid rgba(0, 0, 0, .07);
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 40px rgba(100, 60, 100, .08);
+            padding: 2rem 2.5rem;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            transition: all .4s ease;
+            position: relative;
+            overflow: visible
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1024;
+            margin-bottom: .15rem
+        }
+
+        .product-sub {
+            font-size: .72rem;
+            color: #7a6e8a;
+            margin-bottom: 1rem
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: .6rem;
+            margin-bottom: .3rem
+        }
+
+        .price-original {
+            font-size: .85rem;
+            color: #9a8ea8;
+            text-decoration: line-through
+        }
+
+        .price-current {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e0506a, #e87b5d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .stock-warn {
+            font-size: .65rem;
+            font-weight: 600;
+            color: #e0506a;
+            letter-spacing: .05em;
+            margin-bottom: 1.5rem;
+            animation: pulse-text 1.5s ease infinite
+        }
+
+        @keyframes pulse-text {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .5
+            }
+        }
+
+        /* ---- Buttons ---- */
+        .btn-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            transition: all .5s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .btn-logical {
+            padding: .7rem 1.3rem;
+            font-size: .75rem;
+            font-weight: 600;
+            color: #483a58;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(0, 0, 0, .1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all .5s cubic-bezier(.4, 0, .2, 1);
+            white-space: nowrap;
+            position: relative;
+            z-index: 2
+        }
+
+        .btn-buy {
+            padding: .8rem 1.6rem;
+            font-size: .82rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #e0506a, #e87b5d);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all .5s cubic-bezier(.4, 0, .2, 1);
+            white-space: nowrap;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 20px rgba(224, 80, 106, .2)
+        }
+
+        /* ---- HOVER STATE: Logical button punished ---- */
+        .trap-active .btn-logical {
+            transform: scale(.6);
+            opacity: .25;
+            filter: grayscale(1);
+            pointer-events: none;
+            color: #9a8ea8;
+            border-color: rgba(0, 0, 0, .03)
+        }
+
+        /* ---- HOVER STATE: Buy button rewarded ---- */
+        .trap-active .btn-buy {
+            transform: scale(1.35);
+            padding: 1rem 2.2rem;
+            font-size: 1rem;
+            box-shadow: 0 0 30px rgba(224, 80, 106, .4), 0 0 60px rgba(224, 80, 106, .15), 0 0 100px rgba(232, 123, 93, .1);
+            animation: mega-pulse .8s ease infinite
+        }
+
+        @keyframes mega-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(224, 80, 106, .4), 0 0 60px rgba(224, 80, 106, .15)
+            }
+
+            50% {
+                box-shadow: 0 0 45px rgba(224, 80, 106, .55), 0 0 80px rgba(224, 80, 106, .25), 0 0 120px rgba(232, 123, 93, .12)
+            }
+        }
+
+        /* ---- Notification Swarm ---- */
+        .notif-swarm {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden
+        }
+
+        .notif-bubble {
+            position: absolute;
+            padding: .5rem .9rem;
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid rgba(0, 0, 0, .06);
+            border-radius: 12px;
+            font-size: .65rem;
+            font-weight: 600;
+            color: #1a1024;
+            box-shadow: 0 4px 16px rgba(100, 60, 100, .1);
+            white-space: nowrap;
+            opacity: 0;
+            animation: float-notif 3.5s ease forwards;
+            backdrop-filter: blur(8px)
+        }
+
+        @keyframes float-notif {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(.8)
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+
+            80% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-60px) scale(.85)
+            }
+        }
+
+        /* ---- Data Quote Overlay ---- */
+        .data-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .5s ease
+        }
+
+        .data-overlay.show {
+            opacity: 1
+        }
+
+        .data-quote-card {
+            max-width: 500px;
+            padding: 1.8rem 2.2rem;
+            background: rgba(255, 255, 255, .88);
+            border: 1px solid rgba(224, 80, 106, .15);
+            border-left: 4px solid #e0506a;
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 40px rgba(224, 80, 106, .12);
+            text-align: center;
+            animation: quote-in .6s ease both
+        }
+
+        @keyframes quote-in {
+            from {
+                opacity: 0;
+                transform: scale(.9) translateY(15px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .data-quote-card p {
+            font-size: .82rem;
+            font-style: italic;
+            color: #483a58;
+            line-height: 1.7;
+            margin-bottom: .6rem
+        }
+
+        .data-quote-card .quote-label {
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: #e0506a
+        }
+
+        /* ---- Viewer counter ---- */
+        .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            margin-bottom: .8rem;
+            font-size: .65rem;
+            color: #7a6e8a;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity .4s ease
+        }
+
+        .viewer-bar.show {
+            opacity: 1
+        }
+
+        .viewer-dot {
+            width: 6px;
+            height: 6px;
+            background: #e0506a;
+            border-radius: 50%;
+            animation: blink 1s ease infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .viewer-count {
+            font-weight: 700;
+            color: #e0506a;
+            font-variant-numeric: tabular-nums
+        }
+
+        /* ---- Social proof tickers ---- */
+        .social-ticker {
+            position: absolute;
+            bottom: -2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: .6rem;
+            opacity: 0;
+            transition: opacity .4s ease .2s
+        }
+
+        .social-ticker.show {
+            opacity: 1
+        }
+
+        .ticker-chip {
+            padding: .3rem .7rem;
+            background: rgba(224, 80, 106, .06);
+            border: 1px solid rgba(224, 80, 106, .1);
+            border-radius: 20px;
+            font-size: .55rem;
+            font-weight: 600;
+            color: #e0506a;
+            white-space: nowrap
+        }
+
+        /* ---- Reset hint ---- */
+        .reset-hint {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: .6rem;
+            color: #9a8ea8;
+            font-weight: 500;
+            letter-spacing: .1em;
+            z-index: 30;
+            opacity: 0;
+            transition: opacity .4s ease
+        }
+
+        .reset-hint.show {
+            opacity: 1
+        }
+
+        /* ---- Back link ---- */
+        .back-link {
+            position: fixed;
+            top: 1.5rem;
+            left: 1.5rem;
+            font-size: .7rem;
+            font-weight: 600;
+            color: #7a6e8a;
+            text-decoration: none;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+            transition: color .2s
+        }
+
+        .back-link:hover {
+            color: #e0506a
+        }
+
+        /* ---- Responsive ---- */
+        @media(max-width:600px) {
+            .trap-header h1 {
+                font-size: 1.6rem
+            }
+
+            .product-card {
+                padding: 1.5rem 1.2rem
+            }
+
+            .btn-row {
+                flex-direction: column;
+                gap: .6rem
+            }
+
+            .trap-active .btn-buy {
+                transform: scale(1.15)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="back-link" href="index.html">← Back to Presentation</a>
+
+    <div class="trap-container">
+        <div class="trap-header">
+            <p class="tag">Interactive Psychological Demonstration</p>
+            <h1>The <span>Conformity</span> Trap</h1>
+            <p>Try to be the rational consumer. Hover over "Read Reviews."</p>
+        </div>
+
+        <div class="product-card" id="productCard">
+            <p class="product-name">Labubu Designer Keychain</p>
+            <p class="product-sub">Pop Mart · Limited Edition · As seen on Lisa (BLACKPINK)</p>
+            <div class="product-price">
+                <span class="price-original">₹1,200</span>
+                <span class="price-current">₹8,999</span>
+            </div>
+            <p class="stock-warn" id="stockWarn">⚠ Only 3 left — 647% markup from retail</p>
+
+            <div class="viewer-bar" id="viewerBar">
+                <span class="viewer-dot"></span>
+                <span><span class="viewer-count" id="viewerCount">4,821</span> people viewing this right now</span>
+            </div>
+
+            <div class="btn-row" id="btnRow">
+                <button class="btn-logical" id="btnLogical">📋 Read 3rd-Party Reviews</button>
+                <button class="btn-buy" id="btnBuy">🛒 BUY LABUBU NOW<br><span
+                        style="font-size:.6rem;font-weight:400;opacity:.8">Selling Out Fast!</span></button>
+            </div>
+
+            <div class="social-ticker" id="socialTicker">
+                <span class="ticker-chip">🔥 Trending #1</span>
+                <span class="ticker-chip">👀 12K bought today</span>
+                <span class="ticker-chip">⭐ Influencer Pick</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Swarm Container -->
+    <div class="notif-swarm" id="notifSwarm"></div>
+
+    <!-- Data Quote Overlay -->
+    <div class="data-overlay" id="dataOverlay">
+        <div class="data-quote-card">
+            <p>"When I see thousands of people have bought a product recommended by an influencer, I feel
+                <strong>pressure to buy it quickly without thoroughly evaluating it.</strong>"</p>
+            <p style="margin-top:.8rem;font-style:normal;font-size:.75rem;color:#1a1024;">"Their large following signals
+                product credibility."</p>
+            <span class="quote-label">— Real Consumer Survey Responses · Group 5 Primary Data</span>
+        </div>
+    </div>
+
+    <!-- Reset Hint -->
+    <div class="reset-hint" id="resetHint">Move your cursor away to reset · Press R to restart</div>
+
+    <script>
+        const btnLogical = document.getElementById('btnLogical');
+        const btnBuy = document.getElementById('btnBuy');
+        const productCard = document.getElementById('productCard');
+        const notifSwarm = document.getElementById('notifSwarm');
+        const dataOverlay = document.getElementById('dataOverlay');
+        const viewerBar = document.getElementById('viewerBar');
+        const viewerCount = document.getElementById('viewerCount');
+        const socialTicker = document.getElementById('socialTicker');
+        const resetHint = document.getElementById('resetHint');
+        const btnRow = document.getElementById('btnRow');
+
+        let swarmInterval = null;
+        let viewerInterval = null;
+        let isTrapped = false;
+        let notifCount = 0;
+        const MAX_NOTIFS = 18;
+
+        const notifications = [
+            "🛒 Someone in Mumbai just bought Labubu!",
+            "🔥 10,247 people viewing this right now!",
+            "💜 Lisa was seen carrying this today!",
+            "⚡ 3 sold in the last 2 minutes!",
+            "🤳 @skincare.queen just posted her Labubu!",
+            "📦 Only 2 left in stock!",
+            "🏆 #1 Trending Product on Instagram",
+            "💫 Your friend Priya just bought one!",
+            "🚨 Price increases in 4 minutes!",
+            "✨ 98% of buyers recommend this!",
+            "🔔 15 people added this to cart!",
+            "🎉 Restocked — selling out AGAIN!",
+            "👛 Someone in Delhi just bought 2!",
+            "📱 Featured on 847 influencer stories today",
+            "⏰ Limited drop — won't be restocked!",
+            "🌟 Celebrity-approved · Verified purchase",
+            "🛍 Your wishlist item is almost gone!",
+            "💕 Join 50,000+ happy Labubu owners!"
+        ];
+
+        function spawnNotification() {
+            if (notifCount >= MAX_NOTIFS) return;
+            notifCount++;
+
+            const notif = document.createElement('div');
+            notif.className = 'notif-bubble';
+            notif.textContent = notifications[Math.floor(Math.random() * notifications.length)];
+
+            // Random position around edges
+            const side = Math.floor(Math.random() * 4);
+            if (side === 0) { notif.style.left = Math.random() * 70 + '%'; notif.style.top = Math.random() * 30 + '%'; }
+            else if (side === 1) { notif.style.right = Math.random() * 30 + '%'; notif.style.top = Math.random() * 60 + '%'; }
+            else if (side === 2) { notif.style.left = Math.random() * 50 + '%'; notif.style.bottom = Math.random() * 30 + 10 + '%'; }
+            else { notif.style.left = Math.random() * 25 + '%'; notif.style.top = Math.random() * 50 + 15 + '%'; }
+
+            notif.style.animationDelay = (Math.random() * 0.3) + 's';
+            notifSwarm.appendChild(notif);
+
+            setTimeout(() => { notif.remove(); }, 4000);
+        }
+
+        function startSwarm() {
+            if (swarmInterval) return;
+            // Burst of 4 immediately
+            for (let i = 0; i < 4; i++) setTimeout(() => spawnNotification(), i * 150);
+            // Then ongoing
+            swarmInterval = setInterval(() => { spawnNotification(); }, 600);
+        }
+
+        function stopSwarm() {
+            clearInterval(swarmInterval);
+            swarmInterval = null;
+            notifCount = 0;
+        }
+
+        function startViewerCounter() {
+            viewerBar.classList.add('show');
+            let count = 4821;
+            viewerInterval = setInterval(() => {
+                count += Math.floor(Math.random() * 30) + 5;
+                viewerCount.textContent = count.toLocaleString();
+            }, 800);
+        }
+
+        function stopViewerCounter() {
+            viewerBar.classList.remove('show');
+            clearInterval(viewerInterval);
+            viewerInterval = null;
+            viewerCount.textContent = '4,821';
+        }
+
+        function activateTrap() {
+            if (isTrapped) return;
+            isTrapped = true;
+
+            productCard.classList.add('trap-active');
+            btnRow.classList.add('trap-active');
+
+            startSwarm();
+            startViewerCounter();
+            socialTicker.classList.add('show');
+            resetHint.classList.add('show');
+
+            // Show data overlay after 1.2s delay for dramatic effect
+            setTimeout(() => {
+                if (isTrapped) dataOverlay.classList.add('show');
+            }, 1200);
+        }
+
+        function deactivateTrap() {
+            isTrapped = false;
+
+            productCard.classList.remove('trap-active');
+            btnRow.classList.remove('trap-active');
+
+            stopSwarm();
+            stopViewerCounter();
+            dataOverlay.classList.remove('show');
+            socialTicker.classList.remove('show');
+            resetHint.classList.remove('show');
+        }
+
+        // Trigger on hovering the logical button
+        btnLogical.addEventListener('mouseenter', activateTrap);
+
+        // Deactivate when mouse leaves the entire product card area (with buffer)
+        productCard.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                if (!productCard.matches(':hover') && !btnLogical.matches(':hover')) {
+                    deactivateTrap();
+                }
+            }, 300);
+        });
+
+        // Also deactivate on general container mouseleave
+        document.querySelector('.trap-container').addEventListener('mouseleave', deactivateTrap);
+
+        // Buy button click easter egg
+        btnBuy.addEventListener('click', () => {
+            btnBuy.textContent = '🧠 You just proved social proof works.';
+            btnBuy.style.background = 'linear-gradient(135deg, #b490c4, #8ab0d0)';
+            btnBuy.style.fontSize = '.75rem';
+            setTimeout(() => {
+                btnBuy.innerHTML = '🛒 BUY LABUBU NOW<br><span style="font-size:.6rem;font-weight:400;opacity:.8">Selling Out Fast!</span>';
+                btnBuy.style.background = '';
+                btnBuy.style.fontSize = '';
+            }, 2500);
+        });
+
+        // R key to reset
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'r' || e.key === 'R') deactivateTrap();
+        });
+
+        // Touch support for mobile
+        btnLogical.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (isTrapped) deactivateTrap(); else activateTrap();
+        }, { passive: false });
+    </script>
+</body>
+
+</html>
