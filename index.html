@@ -328,7 +328,8 @@
                         <h4>Parasocial Bond Exploitation</h4>
                         <p>Brands select influencers with high audience intimacy — recommendations feel like a
                             <strong>friend's advice</strong>, not an ad. <em>60% of our sample feel this
-                                connection.</em></p>
+                                connection.</em>
+                        </p>
                     </div>
                     <div class="strategy-card glass">
                         <div class="strategy-num">02</div>
@@ -407,30 +408,119 @@
             </div>
         </section>
 
-        <!-- SLIDE 12: LABUBU CRAZE -->
+        <!-- SLIDE 12: LABUBU CRAZE + CONFORMITY TRAP -->
         <section class="slide" data-bg="soft-wash">
             <div class="slide-inner">
                 <h2 class="slide-heading">The <span class="gradient-text">Labubu</span> Craze</h2>
-                <div class="center-card glass" style="max-width:780px;margin:0 auto;">
-                    <p class="tag" style="margin-bottom:1rem;">Cultural Hook — Real-World Case</p>
-                    <p style="margin-bottom:1rem;"><strong>What happened:</strong> A niche Thai designer toy by Pop Mart
-                        — originally ₹800–₹1,500 — exploded into a global craze in 2024–25 with resale prices reaching
-                        <strong>₹5,000–₹15,000+</strong>.</p>
-                    <p style="margin-bottom:1rem;"><strong>The trigger:</strong> K-pop idol <strong>Lisa
-                            (BLACKPINK)</strong> was photographed carrying a Labubu keychain. Within weeks, every
-                        influencer was carrying one. Consumers bought a product they had <em>never heard of</em> because
-                        of who was seen holding it.</p>
-                    <div class="data-callout" style="margin-bottom:1rem;">
-                        <p>⚡ <strong>Social proof:</strong> "Everyone has one" — feeds flooded with Labubu content</p>
-                        <p>⚡ <strong>Authority bias:</strong> Lisa, a global icon, carries one</p>
-                        <p>⚡ <strong>Halo effect:</strong> Her glamorous lifestyle makes the toy seem aspirational</p>
-                        <p>⚡ <strong>Parasocial bond:</strong> Fans feel personally connected to Lisa</p>
-                        <p>⚡ <strong>Trust transfer:</strong> Trust in Lisa's music & style → value judgment on a vinyl
-                            keychain</p>
+                <div class="two-col" style="align-items:start;">
+
+                    <!-- LEFT: Analysis -->
+                    <div class="col">
+                        <div class="card glass" style="padding:1.2rem;">
+                            <p class="tag" style="margin-bottom:.6rem;">Cultural Hook — Real-World Case</p>
+                            <p
+                                style="font-size:.72rem;line-height:1.6;color:var(--text-secondary);margin-bottom:.6rem;">
+                                <strong style="color:var(--text)">What happened:</strong> A niche designer toy by Pop
+                                Mart — originally ₹800–₹1,500 — hit resale prices of
+                                <strong style="color:var(--text)">₹5,000–₹15,000+</strong> after <strong
+                                    style="color:var(--text)">Lisa (BLACKPINK)</strong> was photographed carrying one.
+                            </p>
+                            <div class="data-callout" style="margin-bottom:.6rem;">
+                                <p>⚡ <strong>Social proof:</strong> "Everyone has one"</p>
+                                <p>⚡ <strong>Authority bias:</strong> Lisa, a global icon</p>
+                                <p>⚡ <strong>Halo effect:</strong> Lifestyle = aspiration</p>
+                                <p>⚡ <strong>Parasocial bond:</strong> Fan → idol</p>
+                                <p>⚡ <strong>Trust transfer:</strong> Music → toy value</p>
+                            </div>
+                            <p style="font-size:.7rem;font-weight:600;line-height:1.5;color:var(--text);">
+                                <em style="color:var(--accent-pink);">The mechanism is identical. Only the scale
+                                    differs.</em>
+                            </p>
+                        </div>
                     </div>
-                    <p style="font-weight:600;">The parallel: Just as Riya bought a sunscreen because an influencer said
-                        so and ended up at a dermatologist, millions bought a ₹1,000 keychain for ₹10,000 because an
-                        influencer was holding one. <em>The mechanism is identical. Only the scale differs.</em></p>
+
+                    <!-- RIGHT: Conformity Trap Interactive Demo -->
+                    <div class="col">
+                        <div class="trap-card glass" id="trapCard"
+                            style="padding:1.2rem;position:relative;overflow:visible;">
+                            <p class="tag" style="margin-bottom:.3rem;">Interactive Demo</p>
+                            <p
+                                style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.05rem;">
+                                The <span
+                                    style="background:linear-gradient(135deg,var(--accent-pink),var(--accent-coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Conformity</span>
+                                Trap</p>
+
+                            <!-- Product visual area -->
+                            <div class="trap-product-visual">
+                                <span class="trap-product-emoji">🧸</span>
+                                <span class="trap-product-badge">LIMITED</span>
+                            </div>
+
+                            <p
+                                style="font-family:'Playfair Display',serif;font-size:.82rem;font-weight:700;color:var(--text);text-align:center;">
+                                Labubu Designer Keychain</p>
+                            <p style="font-size:.55rem;color:var(--text-muted);text-align:center;margin-bottom:.3rem;">
+                                Pop Mart · Limited Edition · As seen on Lisa</p>
+                            <div
+                                style="display:flex;align-items:baseline;justify-content:center;gap:.4rem;margin-bottom:.1rem;">
+                                <span
+                                    style="font-size:.6rem;color:var(--text-muted);text-decoration:line-through;">₹1,200</span>
+                                <span
+                                    style="font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,var(--accent-pink),var(--accent-coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">₹8,999</span>
+                            </div>
+                            <p id="trapStock"
+                                style="font-size:.52rem;font-weight:600;color:var(--accent-pink);text-align:center;margin-bottom:.15rem;animation:pulse-stock 1.5s ease infinite;">
+                                ⚠ Only 3 left — 647% markup from retail</p>
+
+                            <!-- Urgency progress bar -->
+                            <div class="trap-urgency-bar">
+                                <div class="trap-urgency-fill" id="trapUrgencyFill"></div>
+                            </div>
+                            <p class="trap-urgency-label" id="trapUrgencyLabel">🔥 92% claimed</p>
+
+                            <div id="trapViewerBar" class="trap-viewer-bar">
+                                <span class="trap-viewer-dot"></span>
+                                <span><span id="trapViewerCount" class="trap-viewer-num">4,821</span> viewing now</span>
+                            </div>
+
+                            <!-- Purchase counter -->
+                            <div class="trap-purchase-counter" id="trapPurchaseCounter">
+                                <span class="trap-purchase-dot"></span>
+                                <span>Someone in <strong id="trapPurchaseCity">Mumbai</strong> just bought this!</span>
+                            </div>
+
+                            <div class="trap-btn-row" id="trapBtnRow">
+                                <button class="trap-btn-logic" id="trapBtnLogic">
+                                    <span class="trap-btn-hint">← try this</span>
+                                    📋 Read Reviews
+                                </button>
+                                <button class="trap-btn-buy" id="trapBtnBuy">🛒 BUY NOW<br><span
+                                        style="font-size:.48rem;font-weight:400;opacity:.8;">Selling
+                                        Out!</span></button>
+                            </div>
+
+                            <div class="trap-ticker" id="trapTicker">
+                                <span class="trap-chip">🔥 Trending #1</span>
+                                <span class="trap-chip">👀 12K today</span>
+                                <span class="trap-chip">⭐ Influencer Pick</span>
+                            </div>
+
+                            <!-- Notification swarm (scoped to card) -->
+                            <div class="trap-swarm" id="trapSwarm"></div>
+
+                            <!-- Data quote overlay (scoped to card) -->
+                            <div class="trap-quote-overlay" id="trapQuoteOverlay">
+                                <div class="trap-quote-inner">
+                                    <p>"When I see thousands have bought it, I feel <strong>pressure to buy it
+                                            quickly</strong> without thoroughly evaluating it."</p>
+                                    <p class="trap-quote-secondary">"Their large following signals product credibility."
+                                    </p>
+                                    <span>— Real Survey Responses · Group 5 Data</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -452,7 +542,8 @@
                         <p><strong>Five psychological mechanisms</strong> — social proof, authority bias, parasocial
                             relationships, trust transfer, halo effect — bypass evaluation, producing <strong>measurable
                                 harm</strong> (dermatologist visits, skin incompatibility) individually and
-                            <strong>market distortions</strong> (Labubu pricing bubbles) at scale.</p>
+                            <strong>market distortions</strong> (Labubu pricing bubbles) at scale.
+                        </p>
                     </div>
                     <div class="conclusion-card glass">
                         <div class="conclusion-num">03</div>
